@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academy Team Toolset</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F2EDE6;
+      --surface: #FDFAF6;
+      --border: #DDD6CC;
+      --text: #1C1814;
+      --muted: #8C8078;
+      --accent: #C8541A;
+      --accent-light: #F0E4DA;
+      --card-bg: #FDFAF6;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Epilogue', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .brand {
+      font-family: 'Fraunces', serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .brand span { color: var(--accent); }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .status-pill i {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4CAF7D;
+      display: inline-block;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 72px 40px 80px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 64px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      animation: up .6s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(38px, 5.5vw, 60px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      color: var(--text);
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+    }
+
+    .hero-right {
+      max-width: 300px;
+      font-size: 13.5px;
+      line-height: 1.82;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { text-align: left; max-width: 100%; }
+      .topbar { padding: 18px 24px; }
+      main { padding: 48px 24px 64px; }
+    }
+
+    /* ── SECTION ── */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      animation: up .5s .15s ease both;
+    }
+
+    .section-title {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tool-count { font-size: 11px; color: var(--muted); }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 640px)  { .grid { grid-template-columns: 1fr; } }
+    @media (min-width: 641px) and (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px 22px 22px;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      animation: up .6s ease both;
+    }
+
+    .card:nth-child(1) { animation-delay: .2s; }
+    .card:nth-child(2) { animation-delay: .28s; }
+    .card:nth-child(3) { animation-delay: .36s; }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(200,84,26,.09);
+      transform: translateY(-2px);
+    }
+
+    .card.locked {
+      opacity: .45;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .card-num {
+      font-family: 'Fraunces', serif;
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--border);
+    }
+
+    .card-icon-wrap {
+      width: 42px; height: 42px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px;
+    }
+
+    .icon-rust  { background: var(--accent-light); }
+    .icon-slate { background: #E4EAF0; }
+    .icon-sage  { background: #E4EDE7; }
+
+    .card-name {
+      font-family: 'Fraunces', serif;
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+      line-height: 1.15;
+    }
+
+    .card-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      line-height: 1.74;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .card-action svg { width: 12px; height: 12px; transition: transform .2s; }
+    .card:hover .card-action svg { transform: translateX(3px); }
+    .card.locked .card-action { color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+      padding-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── OVERLAY ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28,24,20,.5);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── MODAL ── */
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 600px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(28,24,20,.22);
+      transform: translateY(18px) scale(.98);
+      transition: transform .3s ease, opacity .3s ease;
+      opacity: 0;
+    }
+
+    .overlay.open .modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* modal top */
+    .modal-top {
+      padding: 26px 26px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-eyebrow {
+      font-size: 10.5px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .modal-title {
+      font-family: 'Fraunces', serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+
+    .modal-close {
+      width: 30px; height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: background .15s, color .15s;
+    }
+
+    .modal-close:hover { background: var(--bg); color: var(--text); }
+    .modal-close svg { width: 13px; height: 13px; }
+
+    .modal-link-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color .15s, color .15s;
+      min-width: 0;
+    }
+
+    .modal-link:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-link svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .modal-link-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .modal-open-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Epilogue', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity .15s;
+    }
+
+    .modal-open-btn:hover { opacity: .87; }
+    .modal-open-btn svg { width: 12px; height: 12px; }
+
+    /* modal bottom — video */
+    .modal-bottom { padding: 22px 26px 26px; }
+
+    .modal-video-label {
+      font-size: 10.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 11px;
+    }
+
+    .video-shell {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .video-shell svg { width: 30px; height: 30px; opacity: .3; }
+
+    .video-shell video,
+    .video-shell iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">Capillary <span>Academy</span></div>
+    <div class="status-pill"><i></i> Internal tools &nbsp;·&nbsp; 2 live</div>
+  </div>
+
+  <main>
+
+    <div class="hero">
+      <div>
+        <div class="hero-eyebrow">Team Toolset</div>
+        <h1>Academy<br/><em>AI Tools</em></h1>
+      </div>
+      <p class="hero-right">
+        Tools we built to cut out the slow, repetitive parts of our daily work — so the team can focus on what actually moves the needle.
+      </p>
+    </div>
+
+    <div class="section-head">
+      <span class="section-title">Available tools</span>
+      <span class="tool-count">2 of 3 live</span>
+    </div>
+
+    <div class="grid">
+
+      <div class="card" onclick="openModal('gapai')">
+        <span class="card-num">01</span>
+        <div class="card-icon-wrap icon-rust">🔍</div>
+        <div>
+          <div class="card-name">GapAI</div>
+          <div class="card-sub">Gap Analyser</div>
+        </div>
+        <p class="card-desc">Spots what's missing between live academy courses and source documentation — coverage gaps, outdated topics, misalignments.</p>
+        <div class="card-action">
+          Open tool
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModal('quizai')">
+        <span class="card-num">02</span>
+        <div class="card-icon-wrap icon-slate">📝</div>
+        <div>
+          <div class="card-name">QuizAI</div>
+          <div class="card-sub">Quiz Analyser</div>
+        </div>
+        <p class="card-desc">Reviews quiz questions against course material and docs — flags inaccurate questions, weak coverage, and anything that doesn't match the source.</p>
+        <div class="card-action">
+          Open tool
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </div>
+      </div>
+
+      <div class="card locked">
+        <span class="card-num">03</span>
+        <div class="card-icon-wrap icon-sage">⚡</div>
+        <div>
+          <div class="card-name">Next Tool</div>
+          <div class="card-sub">Coming Soon</div>
+        </div>
+        <p class="card-desc">Another workflow automation in progress. The team is always looking for the next thing worth automating.</p>
+        <div class="card-action">In development</div>
+      </div>
+
+    </div>
+
+    <footer>
+      <span>Built by the Capillary Academy Team</span>
+      <span>Internal use only</span>
+    </footer>
+
+  </main>
+
+  <!-- MODAL — GapAI -->
+  <div class="overlay" id="modal-gapai" onclick="closeOnBackdrop(event,'gapai')">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-header">
+          <div>
+            <div class="modal-eyebrow">01 · Gap Analyser</div>
+            <div class="modal-title">GapAI</div>
+          </div>
+          <button class="modal-close" onclick="closeModal('gapai')">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+          </button>
+        </div>
+        <div class="modal-link-row">
+          <a class="modal-link" href="https://ai.studio/apps/3cc14d88-23cf-4b82-99c8-f6ba1adb30c7?fullscreenApplet=true" target="_blank" id="gapai-href">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2a8 8 0 0 1 0 12M8 2a8 8 0 0 0 0 12M2 8h12"/></svg>
+            <span class="modal-link-text">ai.studio/apps/3cc14d88 · GapAI</span>
+          </a>
+          <a class="modal-open-btn" href="https://ai.studio/apps/3cc14d88-23cf-4b82-99c8-f6ba1adb30c7?fullscreenApplet=true" target="_blank" id="gapai-btn">
+            Open
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="modal-bottom">
+        <div class="modal-video-label">How it works</div>
+        <div class="video-shell" id="gapai-video">
+          <video controls playsinline>
+            <source src="gapai_tool.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL — QuizAI -->
+  <div class="overlay" id="modal-quizai" onclick="closeOnBackdrop(event,'quizai')">
+    <div class="modal">
+      <div class="modal-top">
+        <div class="modal-header">
+          <div>
+            <div class="modal-eyebrow">02 · Quiz Analyser</div>
+            <div class="modal-title">QuizAI</div>
+          </div>
+          <button class="modal-close" onclick="closeModal('quizai')">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+          </button>
+        </div>
+        <div class="modal-link-row">
+          <a class="modal-link" href="https://ai.studio/apps/a7e712a4-1971-49ab-9309-1da212240a78?fullscreenApplet=true" target="_blank" id="quizai-href">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2a8 8 0 0 1 0 12M8 2a8 8 0 0 0 0 12M2 8h12"/></svg>
+            <span class="modal-link-text">ai.studio/apps/a7e712a4 · QuizAI</span>
+          </a>
+          <a class="modal-open-btn" href="https://ai.studio/apps/a7e712a4-1971-49ab-9309-1da212240a78?fullscreenApplet=true" target="_blank" id="quizai-btn">
+            Open
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="modal-bottom">
+        <div class="modal-video-label">How it works</div>
+        <div class="video-shell" id="quizai-video">
+          <video controls playsinline>
+            <source src="Quiz_AI.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById('modal-' + id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById('modal-' + id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeOnBackdrop(e, id) {
+      if (e.target === e.currentTarget) closeModal(id);
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.overlay.open').forEach(el => {
+          el.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
